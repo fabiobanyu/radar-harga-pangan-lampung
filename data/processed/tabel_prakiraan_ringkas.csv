@@ -1,7 +1,7 @@
 Komoditas,Harga 17 Des,29 Des (+7 hari kerja),11 Jan (+14 hari kerja),Rentang 80% (+14),Model
-Cabai Rawit Merah,Rp75.650,"Rp75.650 (0,0%)","Rp75.650 (0,0%)",Rp59.903–95.537,Naive (harga terakhir)
-Cabai Merah Keriting,Rp97.250,"Rp97.250 (0,0%)","Rp97.250 (0,0%)",Rp73.088–129.400,Naive (harga terakhir)
-Bawang Merah Ukuran Sedang,Rp33.900,"Rp34.335 (+1,3%)","Rp33.585 (-0,9%)",Rp28.287–39.874,ARIMA + Fourier
-Telur Ayam Ras Segar,Rp28.100,"Rp28.583 (+1,7%)","Rp28.686 (+2,1%)",Rp26.587–30.950,ETS
-Daging Ayam Ras Segar,Rp37.500,"Rp37.500 (0,0%)","Rp37.500 (0,0%)",Rp35.689–39.403,Naive (harga terakhir)
-Beras Kualitas Medium I,Rp16.700,"Rp16.700 (0,0%)","Rp16.700 (0,0%)",Rp16.481–16.921,Naive (harga terakhir)
+Cabai Rawit Merah,Rp75.650,"Rp75.650 (0,0%)","Rp75.650 (0,0%)",Rp59.903-95.537,Naive (harga terakhir)
+Cabai Merah Keriting,Rp97.250,"Rp97.250 (0,0%)","Rp97.250 (0,0%)",Rp73.088-129.400,Naive (harga terakhir)
+Bawang Merah Ukuran Sedang,Rp33.900,"Rp34.335 (+1,3%)","Rp33.585 (-0,9%)",Rp28.287-39.874,ARIMA + Fourier
+Telur Ayam Ras Segar,Rp28.100,"Rp28.583 (+1,7%)","Rp28.686 (+2,1%)",Rp26.587-30.950,ETS
+Daging Ayam Ras Segar,Rp37.500,"Rp37.500 (0,0%)","Rp37.500 (0,0%)",Rp35.689-39.403,Naive (harga terakhir)
+Beras Kualitas Medium I,Rp16.700,"Rp16.700 (0,0%)","Rp16.700 (0,0%)",Rp16.481-16.921,Naive (harga terakhir)

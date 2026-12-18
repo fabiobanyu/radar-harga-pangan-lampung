@@ -1,6 +1,6 @@
-# Rancangan: Radar Harga Pangan Nataru — Lampung
+# Rancangan: Radar Harga Pangan Nataru Lampung
 
-Tanggal: 2026-12-18 · Status: **draf, menunggu persetujuan Fabio**
+Tanggal: 2026-12-18, Status: **draf, menunggu persetujuan Fabio**
 
 ## 1. Maksud dan alasan
 
@@ -14,19 +14,19 @@ Prinsip utama dari Fabio: **tidak boleh asal posting**. Setiap angka harus beras
 
 ## 2. Pertanyaan riset
 
-- **RQ1 — Studi kenaikan (event study):** apakah harga pangan di Lampung pada periode Nataru lebih tinggi daripada baseline November? Komoditas apa saja, seberapa besar, dan seberapa konsisten selama 8 musim Nataru (2018–2025)?
-- **RQ2 — Prakiraan:** berapa harga 7 dan 14 hari kerja ke depan untuk komoditas utama, lengkap dengan interval prediksi? Model mana yang terbukti lebih baik daripada patokan sederhana?
+- **RQ1: Studi kenaikan (event study):** apakah harga pangan di Lampung pada periode Nataru lebih tinggi daripada baseline November? Komoditas apa saja, seberapa besar, dan seberapa konsisten selama 8 musim Nataru (2018-2025)?
+- **RQ2: Prakiraan:** berapa harga 7 dan 14 hari kerja ke depan untuk komoditas utama, lengkap dengan interval prediksi? Model mana yang terbukti lebih baik daripada patokan sederhana?
 
 ## 3. Sasaran, bukan sasaran, anti-sasaran
 
 **Sasaran**
 **Jadwal dipadatkan atas permintaan Fabio (18 Des 2026)**: seluruh pembangunan tahap 1 dan 2 dikerjakan pada 18 Des 2026.
 - Tahap 1 (dibangun 18 Des; jadwal posting pilihan Fabio): hasil RQ1 beserta uji statistik.
-- Tahap 2 (dibangun 18 Des; disarankan diposting 1–2 hari setelah tahap 1): prakiraan Nataru 2026 dari model yang lolos evaluasi. Titik awal prakiraan = data terakhir yang tersedia (±17 Des 2026), horizon 14 hari kerja (sampai ±8 Jan 2027).
+- Tahap 2 (dibangun 18 Des; disarankan diposting 1-2 hari setelah tahap 1): prakiraan Nataru 2026 dari model yang lolos evaluasi. Titik awal prakiraan = data terakhir yang tersedia (±17 Des 2026), horizon 14 hari kerja (sampai ±8 Jan 2027).
 - Tahap 3 (±12 Jan 2027, tidak bisa lebih cepat karena harga aktualnya belum ada): evaluasi terbuka, yaitu prakiraan dibandingkan harga aktual. Notebook menyediakan sel evaluasi yang tinggal dijalankan. Pengingat dipasang agar tidak terlupa.
 
 **Bukan sasaran (untuk sekarang)**
-- Pembaruan otomatis harian lewat GitHub Actions. Ini kandidat lanjutan, bukan bagian tahap 1–3.
+- Pembaruan otomatis harian lewat GitHub Actions. Ini kandidat lanjutan, bukan bagian tahap 1-3.
 - Model deep learning (LSTM/Transformer). Data per komoditas kecil dan proyek ini memang dibuat sederhana.
 - Analisis per kabupaten/pasar.
 
@@ -45,7 +45,7 @@ Prinsip utama dari Fabio: **tidak boleh asal posting**. Setiap angka harus beras
 | Endpoint | `WebSite/TabelHarga/GetGridDataDaerah?price_type_id=1&province_id=10&tipe_laporan=1&start_date=…&end_date=…` (JSON). Lampung = `province_id=10`; nasional = `province_id` kosong |
 | Cakupan | 10 kelompok (level 1) dan 31 baris komoditas (level 2) |
 | Frekuensi | Harian hari kerja; akhir pekan & libur tidak ada |
-| Rentang | Tersedia paling tidak sejak Des 2018 (sudah dicek); dipakai 1 Jan 2018 – data terbaru |
+| Rentang | Tersedia paling tidak sejak Des 2018 (sudah dicek); dipakai 1 Jan 2018 s.d. data terbaru |
 | Format | Kolom per tanggal `dd/mm/yyyy`; nilai berupa teks `"16,550"`; kosong = `"-"` |
 
 **Temuan uji coba (18 Des 2026):**
@@ -68,7 +68,7 @@ Prinsip utama dari Fabio: **tidak boleh asal posting**. Setiap angka harus beras
 
 ### 5.1 Persiapan data (berlaku untuk RQ1 & RQ2)
 1. **Data mentah tidak diubah**: JSON per kuartal disimpan di `data/raw/`.
-2. **Parsing**: teks → angka (Rp/kg); tanggal `dd/mm/yyyy`; format panjang `tanggal × komoditas × wilayah`.
+2. **Parsing**: teks menjadi angka (Rp/kg); tanggal `dd/mm/yyyy`; format panjang `tanggal × komoditas × wilayah`.
 3. **Kalender**: indeks hari kerja. Akhir pekan tidak diimputasi (memang bukan hari pasar yang dilaporkan).
 4. **Nilai kosong**: celah ≤ 3 hari kerja diisi interpolasi linear pada log-harga dan **ditandai**. Celah lebih panjang dibiarkan kosong dan dilaporkan.
 5. **Outlier**: deteksi dengan filter Hampel pada log-return. Outlier **ditandai dan diperiksa**, tidak dihapus otomatis.
@@ -86,35 +86,35 @@ Tidak semua metode mensyaratkannya, tetapi **semua harus diuji dan ditangani ses
 | Uji Diebold-Mariano | Selisih galat harus stasioner (kovarians) | Cek ADF/KPSS pada selisih galat |
 
 ADF (H0: ada akar unit) dan KPSS (H0: stasioner) dipakai **berpasangan** karena hipotesis nolnya berlawanan:
-- ADF menolak, KPSS tidak menolak → stasioner.
-- ADF tidak menolak, KPSS menolak → perlu differencing.
-- Hasil bertentangan → dilaporkan apa adanya, dan pilihan `d` diambil lewat kinerja backtest.
+- ADF menolak, KPSS tidak menolak: stasioner.
+- ADF tidak menolak, KPSS menolak: perlu differencing.
+- Hasil bertentangan: dilaporkan apa adanya, dan pilihan `d` diambil lewat kinerja backtest.
 
-### 5.3 RQ1 — Studi kenaikan Nataru
+### 5.3 RQ1: Studi kenaikan Nataru
 - **Komoditas**: 10 kelompok level 1 (semua dilaporkan), wilayah Lampung. Nasional dipakai sebagai pembanding.
-- **Baseline**: rata-rata log-harga 1–20 November tahun yang sama. Batasnya sengaja dibuat sebelum jendela agar keduanya tidak tumpang tindih.
-- **Jendela Nataru**: 25 November – 7 Januari (H-30 sampai H+13 dari Natal).
+- **Baseline**: rata-rata log-harga 1-20 November tahun yang sama. Batasnya sengaja dibuat sebelum jendela agar keduanya tidak tumpang tindih.
+- **Jendela Nataru**: 25 November s.d. 7 Januari (H-30 sampai H+13 dari Natal).
 - **Musim**: 2018/19 sampai 2025/26 = 8 musim. Ketersediaan November 2018 belum dicek. Bila kosong, jumlah musim menjadi 7 dan ini dilaporkan.
 - **Musim 2026 (sedang berjalan)**: kenaikan dari baseline sampai data terbaru ditampilkan secara deskriptif dan dibandingkan dengan sebaran historis pada hari yang sama. Musim ini tidak ikut diuji.
 - **Catatan kebocoran**: RQ1 memakai musim 2025/26 karena sifatnya deskriptif. Untuk RQ2, periode itu tetap terkunci: tidak boleh memengaruhi pemilihan model, fitur, atau hiperparameter.
 - **Ukuran efek per tahun**:
-  - `kenaikan_rata = exp(mean log p_jendela − mean log p_baseline) − 1`
+  - `kenaikan_rata = exp(mean log p_jendela - mean log p_baseline) - 1`
   - `kenaikan_puncak` = memakai maksimum rata-rata bergerak 5 hari kerja.
 - **Inferensi** (n = 8 tahun, jadi utamakan ukuran efek & ketidakpastian, bukan p-value semata):
   1. Rata-rata kenaikan + **CI bootstrap 95%** (resampling tahun).
   2. Konsistensi arah: "naik di k dari 8 tahun".
   3. **Wilcoxon signed-rank satu sisi, eksak**. Alasan satu sisi: hipotesisnya terarah, yaitu naik.
-  4. **Koreksi uji ganda Benjamini–Hochberg** untuk 10 komoditas.
+  4. **Koreksi uji ganda Benjamini-Hochberg** untuk 10 komoditas.
   5. Catatan daya uji: dengan n = 8, p eksak satu sisi terkecil = 1/256 ≈ 0,0039. Jadi signifikansi hanya mungkin bila hampir semua tahun konsisten. Ini harus ditulis di README.
-- **Uji placebo (robustness)**: hitung ukuran efek yang sama untuk setiap bulan lain dengan pola tanggal serupa (baseline tanggal 1–20, jendela dari tanggal 25 sepanjang 44 hari). Jendela yang beririsan dengan Nataru atau Ramadan–Idulfitri dikeluarkan. Lalu cek apakah kenaikan Nataru berada di ekor atas sebarannya (persentil empiris). Tujuannya membedakan "Nataru istimewa" dari "harga memang biasa naik-turun segini".
+- **Uji placebo (robustness)**: hitung ukuran efek yang sama untuk setiap bulan lain dengan pola tanggal serupa (baseline tanggal 1-20, jendela dari tanggal 25 sepanjang 44 hari). Jendela yang beririsan dengan Nataru atau Ramadan-Idulfitri dikeluarkan. Lalu cek apakah kenaikan Nataru berada di ekor atas sebarannya (persentil empiris). Tujuannya membedakan "Nataru istimewa" dari "harga memang biasa naik-turun segini".
 
-### 5.4 RQ2 — Prakiraan
+### 5.4 RQ2: Prakiraan
 - **Komoditas** (6): cabai rawit merah, cabai merah keriting, bawang merah, telur ayam ras, daging ayam ras, beras medium. Nama persis disesuaikan dengan daftar PIHPS saat implementasi.
 - **Horizon**: 7 dan 14 hari kerja.
 - **Pembagian waktu**:
-  - Latih: 2018 → 30 Nov 2025.
-  - Validasi: backtesting rolling-origin, titik awal mingguan 2023–2025 (sebelum hold-out).
-  - **Hold-out terkunci: 1 Des 2025 – 15 Jan 2026**, hanya dibuka satu kali di evaluasi akhir.
+  - Latih: 2018 s.d. 30 Nov 2025.
+  - Validasi: backtesting rolling-origin, titik awal mingguan 2023-2025 (sebelum hold-out).
+  - **Hold-out terkunci: 1 Des 2025 s.d. 15 Jan 2026**, hanya dibuka satu kali di evaluasi akhir.
   - Prakiraan final: titik awal = data terbaru (±17 Des 2026).
 - **Variabel kalender**: dummy jendela Nataru; dummy Ramadan/Idulfitri dan Iduladha (tanggalnya bergeser tiap tahun, jadi tidak tertangkap musiman tahunan); suku Fourier untuk musiman tahunan.
 - **Model** (urut dari sederhana):
@@ -128,20 +128,20 @@ ADF (H0: ada akar unit) dan KPSS (H0: stasioner) dipakai **berpasangan** karena 
   - MASE (utama, tidak bergantung skala, relatif terhadap naive)
   - MAE, RMSE, MAPE
   - akurasi arah naik/turun, untuk komunikasi ke pembaca
-- **Perbandingan model**: uji Diebold–Mariano dengan koreksi Harvey–Leybourne–Newbold, per komoditas & horizon, melawan naive dan antar-model terbaik. Varians dihitung dengan HAC lag h−1 karena galat prakiraan h-langkah saling berkorelasi. Tumpang tindih antartitik awal mingguan disebut sebagai keterbatasan.
+- **Perbandingan model**: uji Diebold-Mariano dengan koreksi Harvey-Leybourne-Newbold, per komoditas & horizon, melawan naive dan antar-model terbaik. Varians dihitung dengan HAC lag h-1 karena galat prakiraan h-langkah saling berkorelasi. Tumpang tindih antartitik awal mingguan disebut sebagai keterbatasan.
 - **Pemilihan model untuk tahap 2**:
   - Model terbaik di backtest validasi, **dengan syarat** MASE < 1 (mengalahkan naive).
   - Bila tidak ada yang mengalahkan naive pada suatu komoditas, itu dilaporkan jujur ("harga komoditas ini sulit diprediksi"), dan prakiraannya memakai naive dengan intervalnya.
 
 ### 5.5 Urutan kerja
-1. Ambil data → simpan mentah.
+1. Ambil data, lalu simpan mentah.
 2. Bersihkan & validasi (uji otomatis untuk parsing).
 3. Kunci hold-out.
 4. EDA & dekomposisi STL.
-5. RQ1 + uji → **cek ulang** → aset tahap 1 → Fabio meninjau → posting.
-6. RQ2: uji stasioner → backtest → diagnostik → DM.
-7. Evaluasi akhir sekali di hold-out → prakiraan Nataru 2026 → aset tahap 2 → Fabio meninjau → posting.
-8. Setelah 15 Jan 2027: bandingkan dengan aktual → aset tahap 3.
+5. RQ1 + uji, lalu **cek ulang**, lalu aset tahap 1, lalu Fabio meninjau, lalu posting.
+6. RQ2: uji stasioner, lalu backtest, lalu diagnostik, lalu DM.
+7. Evaluasi akhir sekali di hold-out, lalu prakiraan Nataru 2026, lalu aset tahap 2, lalu Fabio meninjau, lalu posting.
+8. Setelah 15 Jan 2027: bandingkan dengan aktual, lalu aset tahap 3.
 
 ## 6. Pendekatan yang dipertimbangkan
 
@@ -165,7 +165,7 @@ radar-harga-pangan-lampung/
 ├── data/raw/                  # JSON per kuartal (tidak diubah, cache pengambilan)
 ├── data/processed/            # data bersih + kolom penanda (ditulis notebook)
 ├── reports/figures/           # grafik (ditulis notebook)
-├── docs/index.html            # dashboard statis Plotly (ditulis notebook) → GitHub Pages
+├── docs/index.html            # dashboard statis Plotly (ditulis notebook), lalu GitHub Pages
 ├── konten/                    # draf LinkedIn (.md) + gambar 1080×1350 & story 1080×1920
 └── docs/specs/                # dokumen ini
 ```
@@ -196,8 +196,8 @@ Aturan: sebelum angka apa pun dipakai di README atau postingan, notebook dijalan
   - `statsmodels`: ADF, KPSS, ARIMA/SARIMAX, ETS, Ljung-Box, ARCH-LM, HAC
   - `scipy`: Wilcoxon
   - `prophet`, `lightgbm`, `plotly`, `matplotlib`, `pandas`
-- **Uji Diebold–Mariano + koreksi HLN** ditulis sendiri (pendek) dan diuji dengan sel `assert` di notebook.
-- **Tanggal hari raya**: dari pustaka `holidays` (Indonesia), lalu dicek manual terhadap kalender resmi untuk Idulfitri/Iduladha 2018–2027.
+- **Uji Diebold-Mariano + koreksi HLN** ditulis sendiri (pendek) dan diuji dengan sel `assert` di notebook.
+- **Tanggal hari raya**: dari pustaka `holidays` (Indonesia), lalu dicek manual terhadap kalender resmi untuk Idulfitri/Iduladha 2018-2027.
 - **Bahasa**: kode & README berbahasa Indonesia. Istilah teknis tetap dalam bahasa aslinya.
 - **Git**: `git init` di folder proyek. Tidak ada commit/push tanpa izin Fabio, dan tanpa atribusi AI di pesan commit.
 - **Nama repo**: `radar-harga-pangan-lampung` (publik, akun `fabiobanyu`). Pembuatan repo di GitHub menunggu izin Fabio.
@@ -206,31 +206,31 @@ Aturan: sebelum angka apa pun dipakai di README atau postingan, notebook dijalan
 
 | Risiko | Dampak | Penanganan |
 |---|---|---|
-| **Patahan struktural**: lonjakan COVID 2020, krisis minyak goreng & HET 2022, lonjakan beras 2023–24 (El Niño) | Model deret waktu bisa salah membaca tren; ukuran efek tahun itu ekstrem | Ditandai di EDA. RQ1 memakai perubahan dalam tahun yang sama (relatif tahan). Di RQ2 diuji model dengan data latih sejak 2018 vs sejak 2023, dan dipilih lewat backtest |
+| **Patahan struktural**: lonjakan COVID 2020, krisis minyak goreng & HET 2022, lonjakan beras 2023-24 (El Niño) | Model deret waktu bisa salah membaca tren; ukuran efek tahun itu ekstrem | Ditandai di EDA. RQ1 memakai perubahan dalam tahun yang sama (relatif tahan). Di RQ2 diuji model dengan data latih sejak 2018 vs sejak 2023, dan dipilih lewat backtest |
 | **Intervensi pemerintah** saat Nataru (operasi pasar/SPHP, HET) | Kenaikan teredam; efek Nataru tercampur kebijakan | Disebut sebagai keterbatasan; klaim tetap "pada periode Nataru" |
 | **Cabai sangat volatil** | Model mungkin tidak bisa mengalahkan naive | Dilaporkan jujur; interval prediksi lebar ditampilkan |
 | **n = 8 musim** | Daya uji kecil | Utamakan ukuran efek + CI + konsistensi arah, lalu placebo |
 | **Kalender hari kerja**: periode tahunan tidak tepat 260 hari | Suku Fourier meleset bila memakai indeks baris | Fourier dihitung dari hari-ke-berapa dalam tahun (tanggal asli), bukan urutan baris |
-| **Tanggal Idulfitri/Iduladha** dari pustaka `holidays` bisa berupa perkiraan | Dummy salah tempat | Dicek manual terhadap kalender resmi 2018–2027 |
+| **Tanggal Idulfitri/Iduladha** dari pustaka `holidays` bisa berupa perkiraan | Dummy salah tempat | Dicek manual terhadap kalender resmi 2018-2027 |
 | **Waktu komputasi backtest** (6 komoditas × 2 horizon × 5 model × ±150 titik awal; Prophet ±1 detik per fit) | Run-all bisa > 30 menit | Titik awal backtest dibuat 2-mingguan (±75); hasil backtest disimpan agar tidak dihitung ulang tanpa perlu |
 | **Satu notebook = risiko state tersembunyi** | Angka bergantung urutan eksekusi sel | Wajib Restart & Run All sebelum angka dipakai |
 | **Prophet di Windows/Python 3.14** | Instalasi backend (cmdstan) bisa gagal | Wheel tersedia (sudah dicek). Bila tetap gagal, Prophet dikeluarkan dan hal itu dicatat |
 | **Server PIHPS lambat/menolak** | Pengambilan data gagal | Per kuartal, jeda 2 detik, coba ulang 3×, cache mentah |
-| **Semua dikerjakan dalam satu hari** | Terburu-buru, cek ulang terlewat | Urutan tetap dijaga: bagian 0–5 (tahap 1) selesai dan dicek dulu sebelum RQ2. Restart & Run All wajib. Fabio meninjau sebelum posting |
+| **Semua dikerjakan dalam satu hari** | Terburu-buru, cek ulang terlewat | Urutan tetap dijaga: bagian 0-5 (tahap 1) selesai dan dicek dulu sebelum RQ2. Restart & Run All wajib. Fabio meninjau sebelum posting |
 | **Tahap 3 terlupa** | Evaluasi terbuka tidak terjadi | Pengingat terjadwal ±12 Jan 2027 + catatan di dokumentasi proyek (`fabio-projects`) |
 
 ## 10. Referensi (status baca)
 
 Sudah dibaca dari ringkasan; naskah lengkap dicek ulang sebelum dikutip di README:
 
-1. Hyndman, R.J. & Athanasopoulos, G. *Forecasting: Principles and Practice* (3rd ed.). https://otexts.com/fpp3 — baseline, CV deret waktu, MASE.
+1. Hyndman, R.J. & Athanasopoulos, G. *Forecasting: Principles and Practice* (3rd ed.). https://otexts.com/fpp3, baseline, CV deret waktu, MASE.
 2. Diebold, F.X. & Mariano, R.S. (1995). Comparing predictive accuracy. *JBES*. Harvey, Leybourne & Newbold (1997), koreksi sampel kecil. Dipakai antara lain di https://arxiv.org/pdf/2601.06371
-3. SARIMAX harga cabai nasional — *Jurnal Statistika dan Aplikasinya* 7(1), 2023. https://journal.unj.ac.id/unj/index.php/statistika/article/download/30348/15362/
-4. ARIMA 12 komoditas pokok — *JISEBI* Vol. 3. https://e-journal.unair.ac.id/index.php/JISEBI/article/download/5663/3897
-5. ARIMAX dengan dummy Natal & Iduladha — skripsi UPN Veteran Jatim (2025). https://repository.upnjatim.ac.id/43794/
-6. Temporal Fusion Transformer untuk harga komoditas strategis Indonesia — ScienceDirect. https://www.sciencedirect.com/science/article/pii/S2590123026011679
-7. Prophet & deep learning vs ARIMA, harga pangan grosir — https://arxiv.org/pdf/2107.12770
-8. Karya terkait (GitHub): PanganCast https://github.com/BenyRonald77/pangancast · harga-pangan https://github.com/Rizky28eka/harga-pangan
+3. SARIMAX harga cabai nasional, *Jurnal Statistika dan Aplikasinya* 7(1), 2023. https://journal.unj.ac.id/unj/index.php/statistika/article/download/30348/15362/
+4. ARIMA 12 komoditas pokok, *JISEBI* Vol. 3. https://e-journal.unair.ac.id/index.php/JISEBI/article/download/5663/3897
+5. ARIMAX dengan dummy Natal & Iduladha, skripsi UPN Veteran Jatim (2025). https://repository.upnjatim.ac.id/43794/
+6. Temporal Fusion Transformer untuk harga komoditas strategis Indonesia, ScienceDirect. https://www.sciencedirect.com/science/article/pii/S2590123026011679
+7. Prophet & deep learning vs ARIMA, harga pangan grosir, https://arxiv.org/pdf/2107.12770
+8. Karya terkait (GitHub): PanganCast https://github.com/BenyRonald77/pangancast, harga-pangan https://github.com/Rizky28eka/harga-pangan
 
 ## 11. Yang diserahkan ke pembangun
 
