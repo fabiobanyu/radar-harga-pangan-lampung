@@ -1,0 +1,13 @@
+komoditas,bentuk,p_ADF,p_KPSS,kesimpulan
+Cabai Rawit Merah,level log,0.00027457125789115736,0.021490182527957133,bertentangan
+Cabai Rawit Merah,diff-1 log (log-return),7.374450945499668e-19,0.1,stasioner
+Cabai Merah Keriting,level log,0.0031186503016292304,0.01,bertentangan
+Cabai Merah Keriting,diff-1 log (log-return),4.620702042812215e-30,0.1,stasioner
+Bawang Merah Ukuran Sedang,level log,0.0003413680110775695,0.01,bertentangan
+Bawang Merah Ukuran Sedang,diff-1 log (log-return),3.67866534724669e-26,0.1,stasioner
+Telur Ayam Ras Segar,level log,0.0070320736166530964,0.01,bertentangan
+Telur Ayam Ras Segar,diff-1 log (log-return),4.800708335690536e-24,0.1,stasioner
+Daging Ayam Ras Segar,level log,9.59840783489331e-05,0.01,bertentangan
+Daging Ayam Ras Segar,diff-1 log (log-return),3.8636636332278587e-25,0.1,stasioner
+Beras Kualitas Medium I,level log,0.9824006486096312,0.01,tidak stasioner
+Beras Kualitas Medium I,diff-1 log (log-return),3.55729793569112e-11,0.01,bertentangan

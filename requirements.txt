@@ -1,0 +1,16 @@
+pandas>=3.0
+numpy>=2.0
+scipy>=1.14
+statsmodels>=0.14
+prophet>=1.1
+lightgbm>=4.0
+holidays>=0.60
+plotly>=5.20
+matplotlib>=3.9
+requests>=2.31
+pyarrow>=17
+joblib>=1.4
+jupyter
+nbconvert
+jupytext
+ipykernel
